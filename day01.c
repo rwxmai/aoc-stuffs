@@ -5,7 +5,7 @@ int main(void) {
     while (scanf("%d", &x) == 1) c[x]++;
     for (x = 0; x < 1000; x++) if (c[x])
         for (int i = 0; i < 3; i++)
-            if (a[i] < 0 || c[x] > c[a[i]]) {
+            if (a[i] < 0 || c[x] < c[a[i]]) {
                 for (int j = 2; j > i; j--) a[j] = a[j - 1];
                 a[i] = x;
                 break;
