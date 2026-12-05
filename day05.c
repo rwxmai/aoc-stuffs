@@ -29,26 +29,19 @@ ull go(char *s, ull x) {
     return x ? x * p + v : v;
 }
 
-int cmp(const void *x, const void *y) {
-    ull a = *(ull *)x, b = *(ull *)y;
-    return (a > b) - (a < b);
-}
-
 int main(void) {
     char b[32][32];
-    ull a[40000] = {0}, ans = 0;
-    int n = 0, m = 1;
+    int vis[10000] = {1}, q[10000] = {0}, n = 0, l = 0, r = 1;
+    ull ans = 0;
     while (n < 32 && scanf("%31s", b[n]) == 1) n++;
-    for (int i = 0; i < n; i++) {
-        ull x = go(b[i], 0);
-        a[m++] = x;
-        for (int j = 0; j < n; j++) {
-            ull y = go(b[j], x);
-            a[m++] = y;
-            for (int k = 0; k < n; k++) a[m++] = go(b[k], y);
+    while (l < r) {
+        int x = q[l++];
+        for (int i = 0; i < n; i++) {
+            ull y = go(b[i], x);
+            if (y >= 10000) y = x;
+            if (!vis[y]) vis[y] = 1, q[r++] = y;
         }
     }
-    qsort(a, m, sizeof(ull), cmp);
-    for (int i = 0; i < m; i++) if (!i || a[i] != a[i - 1]) ans += a[i];
+    for (int i = 0; i < 10000; i++) if (vis[i]) ans += i;
     printf("%llu\n", ans);
 }
