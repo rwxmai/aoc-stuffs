@@ -4,7 +4,7 @@
 
 #define N 10000
 
-int g[N][4], z[N], d[4][N], q[N], mx;
+int g[N][4], z[N], d[3][N], q[N];
 
 void bfs(int s, int k) {
     int l = 0, r = 1;
@@ -21,21 +21,20 @@ void bfs(int s, int k) {
 
 int main(void) {
     char s[128], *p;
-    int c[4], n = 0;
+    int a[3][2] = {{47, 30}, {29, 59}, {56, 35}};
     while (fgets(s, sizeof s, stdin)) {
         int u = atoi(strtok(s, "-,\n")), v;
         while ((p = strtok(NULL, "-,\n"))) {
             v = atoi(p);
             g[u][z[u]++] = v, g[v][z[v]++] = u;
-            if (v > mx) mx = v;
         }
-        if (u > mx) mx = u;
     }
-    for (int i = 0; i <= mx; i++) if (z[i] == 2) c[n++] = i;
-    for (int i = 0; i < 4; i++) bfs(c[i], i);
-    for (int i = 0; i <= mx; i++)
-        if (z[i] && d[0][i] == d[1][i] && d[0][i] == d[2][i] && d[0][i] == d[3][i]) {
-            printf("%d\n", i);
-            break;
+    for (int i = 0; i < 3; i++) bfs(i + 1, i);
+    for (int x = -100; x <= 100; x++) for (int y = -100; y <= 100; y++)
+        if (abs(x - a[0][0]) + abs(y - a[0][1]) == d[0][2026] &&
+            abs(x - a[1][0]) + abs(y - a[1][1]) == d[1][2026] &&
+            abs(x - a[2][0]) + abs(y - a[2][1]) == d[2][2026]) {
+            printf("%d,%d\n", x, y);
+            return 0;
         }
 }
