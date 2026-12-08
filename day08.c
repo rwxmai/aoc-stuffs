@@ -1,11 +1,26 @@
 #include <stdio.h>
 #include <string.h>
 
+typedef long long ll;
+
+char get(char *s, ll p) {
+    ll n = strlen(s);
+    while (p > n) {
+        ll l = 1, r = 1;
+        while (n + r * (r + 1) / 2 < p) r *= 2;
+        while (l < r) {
+            ll m = (l + r) / 2;
+            if (n + m * (m + 1) / 2 >= p) r = m;
+            else l = m + 1;
+        }
+        p = 2 * l - (p - n - l * (l - 1) / 2);
+    }
+    return s[p - 1];
+}
+
 int main(void) {
-    char s[10000] = "snfmqphd";
-    int n = strlen(s);
-    for (int k = 1; n < 1694; k++)
-        for (int i = 2 * k - 2; i >= k - 1; i--) s[n++] = s[i];
-    for (int i = 1678; i < 1694; i++) putchar(s[i]);
+    char *s = "snfmqphd";
+    ll p = 100000000001679;
+    for (int i = 0; i < 16; i++) putchar(get(s, p + i));
     putchar('\n');
 }
